@@ -345,12 +345,41 @@
 
   showSlide(0);
 </script>
+  <!-- ===== APECvanced: slide sizing fix + Kishu mascot ===== -->
+<style>
+  /* make each Jumpshare picture fill the slide */
+  .slide { display: flex; flex-direction: column; min-width: 0; }
+  .slide iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+  .slide figcaption { position: static; padding: 12px 14px; background: var(--pink-deep); }
+
+  /* Kishu */
+  .kishu { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .kishu img { width: 120px; height: auto; animation: kishuFloat 3s ease-in-out infinite; }
+  #page1 .kishu { margin: 0; }
+  #page1 .kishu img { width: min(240px, 55vw); }
+  .kishu p {
+    background: #fff; color: var(--pink-deep); font-weight: 700; text-align: center;
+    padding: 8px 18px; border: 2px solid var(--pink-main); border-radius: 999px;
+  }
+  @keyframes kishuFloat { 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .kishu img { animation: none; } }
+</style>
+<script>
+  /* put Kishu on every page: edit the messages here */
+  function addKishu(spot, message, before) {
+    const box = document.createElement('div');
+    box.className = 'kishu';
+    box.innerHTML = '<p></p><img src="kishu.png" alt="Kishu, the APECvanced fox mascot">';
+    box.querySelector('p').textContent = message;
+    document.querySelector(spot).insertBefore(box, document.querySelector(before));
+  }
+  addKishu('#page1 .opening-main', "Hi, I'm Kishu! Welcome!", '#page1 .banner');
+  addKishu('#page2 .page-main', "Pick a video and let's start!", '#page2 .page2-title');
+  addKishu('#page3 .page-main', "Watch how the fixes work!", '#page3 .page2-title');
+</script>
+<!-- ===== end of add-on ===== -->
 </body>
 </html>
-
-
-
-.slide {
   position: relative;
   flex: 0 0 100%;
   height: 100%;
